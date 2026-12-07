@@ -1,0 +1,13 @@
+# gitleaks rules for the secret-cleanup skill and the repos' pre-commit hooks.
+# The default rules miss a plain password in quotes, like monit's: password "<16 letters>".
+[extend]
+useDefault = true
+
+[[rules]]
+id = "quoted-password"
+description = "Password, secret or token written in quotes"
+regex = '''(?i)\b(?:pass(?:word|wd)?|pwd|secret|token)\b["']?\s*[:=]?\s*["']([^"'\s$<>{}]{8,})["']'''
+secretGroup = 1
+keywords = ["pass", "pwd", "secret", "token"]
+[rules.allowlist]
+regexes = ['''(?i)example|your[-_]|changeme|placeholder|app-password|^__|dummy|fake|xxxx|\*\*\*|redacted''']
