@@ -19,7 +19,7 @@ uv sync
 
 `config.yaml` is in git and holds the shared settings. `private.yaml` is not in git: it holds the AdGuard credentials, `openai_api_key` and personal domains. Copy it to every machine that runs the agent.
 A list in `private.yaml` is added to the same list in `config.yaml`; any other key may be in only one file. Every key is required; a missing one fails at startup.
-`router_ssh_host` must be an SSH alias (user, key, port) on the `router_ssh_jump` host, or locally when `router_ssh_jump` is `""`. The run fails if the router SSH fails.
+`router_ssh_jump` is per machine (in `private.yaml`): `homelab.local` on the Mac, `""` on the homelab. `router_ssh_host` must be an SSH alias (user, key, port) on the `router_ssh_jump` host, or locally when `router_ssh_jump` is `""`. The run fails if the router SSH fails.
 
 ### Router key (read-only)
 

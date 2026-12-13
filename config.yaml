@@ -166,7 +166,6 @@ keep_blocked_domains:
   - partner.netflix.net # LG TV / Android TV Netflix background calls; Netflix works without them
 # Asus router over SSH (read-only): names devices for the AI from DHCP leases and your router nicknames.
 # router_ssh_host is an alias from the SSH config of the machine that connects (user, key and port live there).
-# router_ssh_jump: host to connect through (the homelab, which already has the router key); "" = connect directly
-router_ssh_jump: ""
+# router_ssh_jump differs per machine, so it is in private.yaml
 router_ssh_host: router-agent
 router_timeout: 10
